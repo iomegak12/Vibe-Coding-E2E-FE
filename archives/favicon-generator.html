@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Favicon</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f5f5f5;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        canvas {
+            border: 2px solid #ddd;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+        button {
+            background: #206bc4;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 0.5rem;
+        }
+        button:hover {
+            background: #1a5a9f;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>TrueStock Favicon Generator</h2>
+        <p>Download PNG favicons for different sizes</p>
+        <canvas id="canvas" width="512" height="512"></canvas>
+        <br>
+        <button onclick="downloadFavicon(16)">16x16</button>
+        <button onclick="downloadFavicon(32)">32x32</button>
+        <button onclick="downloadFavicon(64)">64x64</button>
+        <button onclick="downloadFavicon(128)">128x128</button>
+        <button onclick="downloadFavicon(256)">256x256</button>
+        <button onclick="downloadFavicon(512)">512x512</button>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        function drawFavicon() {
+            // Gradient background
+            const gradient = ctx.createLinearGradient(0, 0, 512, 512);
+            gradient.addColorStop(0, '#206bc4');
+            gradient.addColorStop(1, '#1a5a9f');
+            
+            // Background with rounded corners
+            ctx.fillStyle = gradient;
+            roundRect(ctx, 0, 0, 512, 512, 100);
+            ctx.fill();
+
+            // TS Text
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 280px Arial, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('TS', 256, 280);
+
+            // Small box icon
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            roundRect(ctx, 370, 100, 80, 80, 10);
+            ctx.fill();
+
+            // Lines in box
+            ctx.strokeStyle = '#206bc4';
+            ctx.lineWidth = 8;
+            ctx.beginPath();
+            ctx.moveTo(385, 120);
+            ctx.lineTo(435, 120);
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.moveTo(385, 140);
+            ctx.lineTo(435, 140);
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.moveTo(385, 160);
+            ctx.lineTo(435, 160);
+            ctx.stroke();
+        }
+
+        function roundRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+
+        function downloadFavicon(size) {
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = size;
+            tempCanvas.height = size;
+            const tempCtx = tempCanvas.getContext('2d');
+            
+            tempCtx.drawImage(canvas, 0, 0, size, size);
+            
+            tempCanvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `favicon-${size}x${size}.png`;
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+        }
+
+        // Draw on load
+        drawFavicon();
+    </script>
+</body>
+</html>

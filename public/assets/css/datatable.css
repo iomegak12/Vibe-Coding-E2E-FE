@@ -1,0 +1,280 @@
+/**
+ * DataTable Component Styles
+ */
+
+.datatable-wrapper {
+    background: white;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Search Bar */
+.datatable-search {
+    max-width: 400px;
+}
+
+.datatable-search-input {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
+    width: 100%;
+    font-size: 0.875rem;
+}
+
+.datatable-search-input:focus {
+    outline: none;
+    border-color: #206bc4;
+    box-shadow: 0 0 0 3px rgba(32, 107, 196, 0.1);
+}
+
+/* Table Container */
+.datatable-container {
+    overflow-x: auto;
+    margin-bottom: 1rem;
+}
+
+.datatable-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.datatable-table thead th {
+    background-color: #f8f9fa;
+    padding: 0.75rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--border-color);
+    white-space: nowrap;
+}
+
+.datatable-table thead th.sortable {
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    padding-right: 2rem;
+}
+
+.datatable-table thead th.sortable:hover {
+    background-color: #e9ecef;
+}
+
+.datatable-table thead th.sortable .sort-icon {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-bottom: 6px solid #adb5bd;
+    opacity: 0.3;
+}
+
+.datatable-table thead th.sortable.sorted-asc .sort-icon {
+    border-bottom: 6px solid #206bc4;
+    opacity: 1;
+}
+
+.datatable-table thead th.sortable.sorted-desc .sort-icon {
+    border-bottom: none;
+    border-top: 6px solid #206bc4;
+    opacity: 1;
+}
+
+.datatable-table tbody td {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.875rem;
+}
+
+.datatable-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.datatable-table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.datatable-table tbody tr.clickable-row {
+    cursor: pointer;
+}
+
+.datatable-table tbody tr.clickable-row:hover {
+    background-color: #e7f3ff;
+}
+
+/* Footer */
+.datatable-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.datatable-info {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 0.25rem;
+}
+
+.page-item {
+    display: inline-block;
+}
+
+.page-link {
+    display: block;
+    padding: 0.375rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
+    text-decoration: none;
+    color: #206bc4;
+    font-size: 0.875rem;
+    transition: var(--transition);
+}
+
+.page-link:hover {
+    background-color: #e7f3ff;
+    border-color: #206bc4;
+}
+
+.page-item.active .page-link {
+    background-color: #206bc4;
+    border-color: #206bc4;
+    color: white;
+}
+
+.page-item.disabled .page-link {
+    color: #adb5bd;
+    pointer-events: none;
+    background-color: transparent;
+    border-color: var(--border-color);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .datatable-footer {
+        justify-content: center;
+    }
+
+    .datatable-info {
+        width: 100%;
+        text-align: center;
+        order: 2;
+    }
+
+    .datatable-pagination {
+        order: 1;
+    }
+}
+
+/* Action Buttons */
+.btn-action {
+    margin-bottom: 0;
+    font-size: 0.875rem;
+    padding: 0.375rem 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+}
+
+.btn-action i {
+    font-size: 1rem;
+    display: inline-block;
+}
+
+.btn-group .btn-action {
+    margin-left: 0;
+}
+
+.btn-group-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+}
+
+/* Icon-only buttons in table */
+.btn-icon {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-icon i {
+    font-size: 1.125rem;
+}
+
+.btn-group .btn-icon + .btn-icon {
+    margin-left: 0.375rem;
+}
+
+/* DataTable Header */
+.datatable-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.datatable-info-top {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+/* Row Selection */
+.datatable-table tbody tr.selected {
+    background-color: #e7f3ff !important;
+    border-left: 3px solid #206bc4;
+}
+
+.datatable-table tbody tr.clickable-row {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Product Cards */
+.product-card {
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+}
+
+.product-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.product-card.selected {
+    border-color: #206bc4;
+    background-color: #e7f3ff;
+}
+
+.product-card .card-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+}
